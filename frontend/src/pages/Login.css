@@ -1,0 +1,175 @@
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+}
+
+@media (max-width: 860px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Left: hero / product demo ===== */
+
+.login__hero {
+  padding: 5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--border);
+}
+
+@media (max-width: 860px) {
+  .login__hero {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 1.75rem;
+  }
+}
+
+.login__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+  margin: 0 0 1.25rem;
+}
+
+.login__headline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 4vw, 3.4rem);
+  line-height: 1.08;
+  margin: 0 0 1.25rem;
+  color: var(--text);
+}
+
+.login__subhead {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 34ch;
+  margin: 0 0 3rem;
+}
+
+/* ===== Signature element: the ledger reveal ===== */
+
+.ledger-reveal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  max-width: 480px;
+  min-height: 148px;
+}
+
+.ledger-reveal__raw {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.ledger-reveal__sha {
+  color: var(--accent-rust);
+  margin-right: 0.65em;
+}
+
+.ledger-reveal__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--accent-amber);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.ledger-reveal__arrow {
+  color: var(--border);
+  font-size: 1.1rem;
+  margin: 0.6rem 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.ledger-reveal__arrow.is-visible {
+  opacity: 1;
+  color: var(--accent-teal);
+}
+
+.ledger-reveal__plain {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.ledger-reveal__plain.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Right: sign-in panel ===== */
+
+.login__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+}
+
+.login__card {
+  width: 100%;
+  max-width: 340px;
+}
+
+.login__card-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.6rem;
+  margin: 0 0 0.6rem;
+}
+
+.login__card-copy {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0 0 1.75rem;
+}
+
+.login__github-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.login__github-button:hover {
+  background: var(--accent-amber);
+}
+
+.login__github-button:active {
+  transform: scale(0.98);
+}

@@ -1,0 +1,62 @@
+/* ===== Design tokens =====
+   Direction: a developer's "ledger" — commits as journal entries.
+   Ink-slate background (not pure black), warm paper-white text,
+   an amber "wax-seal" accent, teal for features, muted rust for fixes.
+*/
+:root {
+  --bg: #12141a;
+  --surface: #1b1e26;
+  --surface-raised: #22252f;
+  --border: #2c303b;
+
+  --text: #ece9e1;
+  --text-muted: #8a8f9c;
+
+  --accent-amber: #d4a73c;
+  --accent-teal: #4fa89a;
+  --accent-rust: #b25939;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Visible keyboard focus everywhere — accessibility floor, not optional */
+:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
